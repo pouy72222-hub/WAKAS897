@@ -15,26 +15,38 @@ local function get(url)
     return nil
 end
 
+-- Run only once per server
+local env = (type(getgenv) == "function" and getgenv()) or _G
+if env.FourSQ_T7_Job == game.JobId then
+    warn("[4SQ T7 Loader] Already running in this server.")
+    return
+end
+env.FourSQ_T7_Job = game.JobId
+
 -- Kill switch: the file must say ON (case, spaces and hidden characters are ignored)
 local flag = get(SWITCH_URL)
 if not flag then
-    warn("[4SQ T7 Loader] Could not reach the kill switch file (network/executor problem).")
+    warn("[4SQ T7 Loader] Could not reach the kill switch file.")
+    env.FourSQ_T7_Job = nil
     return
 end
 if string.lower(flag):gsub("[^%a]", "") ~= "on" then
-    warn("[4SQ T7 Loader] Disabled by the author. Switch file says: " .. string.sub(flag, 1, 20))
+    warn("[4SQ T7 Loader] Disabled by the author.")
+    env.FourSQ_T7_Job = nil
     return
 end
 
 local source = get(SCRIPT_URL)
 if not source then
     warn("[4SQ T7 Loader] Could not download the script.")
+    env.FourSQ_T7_Job = nil
     return
 end
 
 local fn, err = loadstring(source)
 if not fn then
     warn("[4SQ T7 Loader] Error: " .. tostring(err))
+    env.FourSQ_T7_Job = nil
     return
 end
 fn()
