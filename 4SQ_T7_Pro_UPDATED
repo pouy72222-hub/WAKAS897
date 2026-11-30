@@ -5,7 +5,7 @@ print("[4SQ T7] Delta execution started.")
 
 -- \\ Define Variables // --
 local SettingsPreset = { -- Settings will be generated from file unless: the file does not exist, FileSystem is set to false, your executor does not support files
-    Prefix = ".",
+    Prefix = "-",
     AutoCommands = {}, -- No prefix required
     KeyBinds = { -- Example: ["H"] = "-tphouse" or ["R"] = "reset me"
 
