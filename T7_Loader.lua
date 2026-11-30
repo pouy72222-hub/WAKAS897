@@ -42,7 +42,7 @@ if not flag then
 end
 if string.lower(flag):gsub("[^%a]", "") ~= "on" then
     env.FourSQ_T7_Job = nil
-    say("Disabled by the author.")
+    say("Disabled by WAKAS897")
     return
 end
 
