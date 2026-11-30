@@ -20,11 +20,14 @@ local function get(url)
         local ok, res = pcall(function()
             return game:HttpGet(url .. "?t=" .. tostring(os.time()))
         end)
+
         if ok and type(res) == "string" and #res > 0 then
             return res
         end
+
         task.wait(1)
     end
+
     return nil
 end
 
@@ -37,39 +40,52 @@ end
 
 env.FourSQ_T7_Job = game.JobId
 
+local function reset()
+    env.FourSQ_T7_Job = nil
+end
+
+-- CHECK KILL SWITCH
 local flag = get(SWITCH_URL)
 
 if not flag then
-    env.FourSQ_T7_Job = nil
+    reset()
     say("Could not reach kill switch.")
     return
 end
 
-if string.lower(flag):gsub("[^%a]", "") ~= "on" then
-    env.FourSQ_T7_Job = nil
+-- Remove BOM and whitespace, then normalize case
+flag = flag:gsub("\239\187\191", "")
+flag = flag:gsub("%s+", "")
+flag = string.upper(flag)
+
+if flag ~= "ON" then
+    reset()
     say("Disabled by WAKAS897")
     return
 end
 
+-- DOWNLOAD MAIN SCRIPT
 local source = get(SCRIPT_URL)
 
 if not source then
-    env.FourSQ_T7_Job = nil
+    reset()
     say("Could not download script.")
     return
 end
 
+-- COMPILE SCRIPT
 local fn, err = loadstring(source)
 
 if not fn then
-    env.FourSQ_T7_Job = nil
+    reset()
     say("Script error: " .. tostring(err))
     return
 end
 
+-- EXECUTE SCRIPT
 local ok, runErr = pcall(fn)
 
 if not ok then
-    env.FourSQ_T7_Job = nil
+    reset()
     say("Script crashed: " .. tostring(runErr))
 end
