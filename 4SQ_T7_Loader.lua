@@ -2,17 +2,27 @@
 -- MADE BY @WAKAS897
 
 local SCRIPT_URL = "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/4SQ_T7_Pro.lua"
+local SWITCH_URL = "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/killswitch.txt"
 
 local function get(url)
-    local ok, res = pcall(function()
-        return game:HttpGet(url .. "?t=" .. tostring(os.time()))
-    end)
-    return ok and type(res) == "string" and res or nil
+    for _ = 1, 3 do
+        local ok, res = pcall(function()
+            return game:HttpGet(url .. "?t=" .. tostring(os.time()))
+        end)
+        if ok and type(res) == "string" and #res > 0 then return res end
+        task.wait(1)
+    end
+    return nil
 end
 
+-- Kill switch: the file must say ON (case, spaces and hidden characters are ignored)
 local flag = get(SWITCH_URL)
-if not flag or string.lower((flag:gsub("%s+", ""))) ~= "on" then
-    warn("[4SQ T7 Loader] Disabled by the author.")
+if not flag then
+    warn("[4SQ T7 Loader] Could not reach the kill switch file (network/executor problem).")
+    return
+end
+if string.lower(flag):gsub("[^%a]", "") ~= "on" then
+    warn("[4SQ T7 Loader] Disabled by the author. Switch file says: " .. string.sub(flag, 1, 20))
     return
 end
 
