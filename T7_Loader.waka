@@ -1,8 +1,7 @@
 -- \\ 4SQ T7 Pro Loader // --
 -- MADE BY @WAKAS897
 
-local SCRIPT_URL = "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/T7_Script.lua"
-local SWITCH_URL = "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/T7_Switch.txt"
+https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/T7_Script%20waka
 
 -- Shows a popup so you can see messages even without the console
 local function say(msg)
