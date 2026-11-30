@@ -1,15 +1,16 @@
--- \\ 4SQ T7 Pro Loader // --
+-- 4SQ T7 Pro Loader
 -- MADE BY @WAKAS897
 
-https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/T7_Script%20waka
-https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/Deadman%20switch
+local SCRIPT_URL = "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/T7_Script%20waka"
+local SWITCH_URL = "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/Deadman%20switch"
 
--- Shows a popup so you can see messages even without the console
 local function say(msg)
     warn("[4SQ T7 Loader] " .. msg)
     pcall(function()
         game:GetService("StarterGui"):SetCore("SendNotification", {
-            Title = "4SQ T7 Loader", Text = msg, Duration = 6
+            Title = "4SQ T7 Loader",
+            Text = msg,
+            Duration = 6
         })
     end)
 end
@@ -19,27 +20,31 @@ local function get(url)
         local ok, res = pcall(function()
             return game:HttpGet(url .. "?t=" .. tostring(os.time()))
         end)
-        if ok and type(res) == "string" and #res > 0 then return res end
+        if ok and type(res) == "string" and #res > 0 then
+            return res
+        end
         task.wait(1)
     end
     return nil
 end
 
--- Run only once per server
 local env = (type(getgenv) == "function" and getgenv()) or _G
+
 if env.FourSQ_T7_Job == game.JobId then
     say("Already running in this server.")
     return
 end
+
 env.FourSQ_T7_Job = game.JobId
 
--- Kill switch: the file must say ON (case, spaces and hidden characters are ignored)
 local flag = get(SWITCH_URL)
+
 if not flag then
     env.FourSQ_T7_Job = nil
-    say("Could not reach the kill switch file. Try again.")
+    say("Could not reach kill switch.")
     return
 end
+
 if string.lower(flag):gsub("[^%a]", "") ~= "on" then
     env.FourSQ_T7_Job = nil
     say("Disabled by WAKAS897")
@@ -47,13 +52,15 @@ if string.lower(flag):gsub("[^%a]", "") ~= "on" then
 end
 
 local source = get(SCRIPT_URL)
+
 if not source then
     env.FourSQ_T7_Job = nil
-    say("Could not download the script. Try again.")
+    say("Could not download script.")
     return
 end
 
 local fn, err = loadstring(source)
+
 if not fn then
     env.FourSQ_T7_Job = nil
     say("Script error: " .. tostring(err))
@@ -61,7 +68,8 @@ if not fn then
 end
 
 local ok, runErr = pcall(fn)
+
 if not ok then
     env.FourSQ_T7_Job = nil
-    say("Script crashed on start: " .. tostring(runErr))
+    say("Script crashed: " .. tostring(runErr))
 end
