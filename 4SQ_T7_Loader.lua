@@ -1,8 +1,8 @@
 -- \\ 4SQ T7 Pro Loader // --
 -- MADE BY @WAKAS897
 
-local SCRIPT_URL = "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/4SQ_T7_Pro_UPDATED%20(1).lua" -- << your script link
-local SWITCH_URL = "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/killswitch.txt"         -- << your ON/OFF file
+local SCRIPT_URL = "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/4SQ_T7_Pro_UPDATED%20(1)%20(1).lua"
+local SWITCH_URL = "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/killswitch.txt"
 
 local function get(url)
     local ok, res = pcall(function()
@@ -11,7 +11,6 @@ local function get(url)
     return ok and type(res) == "string" and res or nil
 end
 
--- Kill switch: file must say ON, otherwise nothing runs
 local flag = get(SWITCH_URL)
 if not flag or string.lower((flag:gsub("%s+", ""))) ~= "on" then
     warn("[4SQ T7 Loader] Disabled by the author.")
