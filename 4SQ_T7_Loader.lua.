@@ -8,7 +8,7 @@ local CONTROL_URL =
     "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/status.txt"
 
 -- Add your hosted client script URL here
-local SCRIPT_URL = "YOUR_SCRIPT_URL_HERE"
+local SCRIPT_URL = "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/4SQ-T7-Private"
 
 -- Check kill switch
 local success, status = pcall(function()
