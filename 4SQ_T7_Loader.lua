@@ -7,8 +7,8 @@
 local CONTROL_URL =
     "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/status.txt"
 
--- Add your hosted client script URL here
-local SCRIPT_URL = "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/4SQ-T7-Private"
+local SCRIPT_URL =
+    "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/4SQ-T7-Client"
 
 -- Check kill switch
 local success, status = pcall(function()
@@ -16,7 +16,7 @@ local success, status = pcall(function()
 end)
 
 if not success then
-    warn("[4SQ T7] Could not contact control server.")
+    warn("[4SQ T7] Control server unavailable.")
     return
 end
 
@@ -27,19 +27,17 @@ if status ~= "ON" then
     return
 end
 
-print("[4SQ T7] Access granted.")
-
--- Download client script
+-- Download client
 local downloaded, source = pcall(function()
     return game:HttpGet(SCRIPT_URL)
 end)
 
 if not downloaded or type(source) ~= "string" then
-    warn("[4SQ T7] Script download failed.")
+    warn("[4SQ T7] Download failed.")
     return
 end
 
--- Compile script
+-- Compile
 if type(loadstring) ~= "function" then
     warn("[4SQ T7] Loadstring unavailable.")
     return
