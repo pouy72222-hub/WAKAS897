@@ -1,38 +1,52 @@
-local HttpService = game:GetService("HttpService")
+-- 4SQ T7 Loader
+-- GitHub Kill Switch + Obfuscated Script
 
 local STATUS_URL = "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/KillSwitch-4SQ.txt"
 local SCRIPT_URL = "https://raw.githubusercontent.com/pouy72222-hub/WAKAS897/refs/heads/main/4SQ-T7.lua"
 
+local function log(message)
+    warn("[4SQ T7 Loader] " .. message)
+end
+
+-- Check kill switch
 local success, status = pcall(function()
     return game:HttpGet(STATUS_URL)
 end)
 
 if not success then
-    warn("[4SQ T7] Could not check kill switch.")
+    log("Unable to reach GitHub. Execution cancelled.")
     return
 end
 
 status = status:gsub("%s+", ""):upper()
 
 if status ~= "ON" then
-    warn("[4SQ T7] Execution disabled.")
+    log("Kill switch is OFF. Execution cancelled.")
     return
 end
 
-local loaded, source = pcall(function()
+-- Download obfuscated script
+local downloaded, source = pcall(function()
     return game:HttpGet(SCRIPT_URL)
 end)
 
-if not loaded then
-    warn("[4SQ T7] Could not download script.")
+if not downloaded then
+    log("Script download failed.")
     return
 end
 
+-- Compile script
 local compiled, result = loadstring(source)
 
 if not compiled then
-    warn("[4SQ T7] Compilation failed: " .. tostring(result))
+    log("Compilation failed: " .. tostring(result))
     return
 end
 
-compiled()
+-- Execute
+log("Kill switch ON. Starting 4SQ T7.")
+local executed, err = pcall(compiled)
+
+if not executed then
+    log("Execution error: " .. tostring(err))
+end
